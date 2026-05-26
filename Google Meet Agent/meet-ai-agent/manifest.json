@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Google Meet AI Agent",
+  "version": "0.1.0",
+  "description": "Real-time AI agent that surfaces action items during Google Meet calls.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "identity",
+    "offscreen",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_permissions": ["tabCapture"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://www.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["meet-inline.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "action": {
+    "default_title": "Meet AI Agent",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "oauth2": {
+    "client_id": "129864789523-tncaiasivj431j6k93dt0m9seio3b8ns.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar",
+      "https://www.googleapis.com/auth/gmail.compose",
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/directory.readonly"
+    ]
+  }
+}
